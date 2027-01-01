@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Christmas snowfall — HOMEPAGE ONLY (restored v11, team J)
+   Style restored from site-backup-pre-v10-20261229 (light-brown theme):
+   fixed full-viewport canvas, ❄️ toggle pill in the header.
+   Loaded only by index.html; chapter view is gated by body.on-home,
+   so chapter reading, articles/mindmap pages, PDFs and print are untouched.
+   ========================================================================== */
+
+/* Snow + its toggle exist only on the homepage view of index.html.
+   app.js removes .on-home when a chapter opens, hiding both instantly. */
+body:not(.on-home) #snowToggleBtn,
+body:not(.on-home) #snowCanvas {
+  display: none !important;
+}
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  /* Above homepage cards/hero, below the sticky header (950),
+     toasts (1500) and modals/lightbox (9500). */
+  z-index: 940;
+}
+
+/* Toggle active state (restored verbatim from the pre-v10 theme) */
+.snow-toggle-btn.active {
+  background: rgba(146, 64, 14, 0.14);
+  border-color: rgba(146, 64, 14, 0.38);
+  color: #451a03;
+}
+html[data-theme="dark"] .snow-toggle-btn.active {
+  background: rgba(217, 119, 6, 0.18);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #f3e8d8;
+}
+.snow-toggle-btn:not(.active) {
+  opacity: 0.65;
+}
+
+/* Never in print / PDF rendering */
+@media print {
+  #snowCanvas, .snow-canvas, #snowToggleBtn, .snow-toggle-btn {
+    display: none !important;
+  }
+}

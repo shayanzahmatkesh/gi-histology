@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مایندمپ بافت‌شناسی گوارش</title>
+<meta name="description" content="نقشه ذهنی تعاملی چهار جلسه بافت‌شناسی گوارش">
+<link rel="icon" href="assets/gi-mark.svg">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("assets/fonts/vazirmatn-400.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("assets/fonts/vazirmatn-500.woff") format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("assets/fonts/vazirmatn-700.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("assets/fonts/vazirmatn-800.woff") format("woff");font-weight:800 900;font-display:swap}
+:root{
+  --bg:#fff5f9;--bg2:#faf3e8;--card:#fff;--text:#18181F;--muted:#8a6d4f;--border:#f3e8d8;
+  --accent:#9d174d;--accent2:#a16207;--shadow:0 10px 26px rgba(157,23,77,.14);--toolbar:rgba(253,246,236,.94);
+}
+html[data-theme="dark"]{
+  --bg:#2b1d12;--bg2:#1c0512;--card:#33101f;--text:#faf3e8;--muted:#f0abcf;--border:#701a3d;
+  --accent:#be185d;--accent2:#f3e8d8;--shadow:0 10px 26px rgba(0,0,0,.35);--toolbar:rgba(28,5,18,.94);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Vazirmatn",Tahoma,sans-serif;background:radial-gradient(circle at 85% 0%,rgba(157,23,77,.20),transparent 34rem),linear-gradient(160deg,var(--bg2),var(--bg));color:var(--text);display:flex;flex-direction:column;overflow:hidden}
+header{position:relative;z-index:5;background:var(--toolbar);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.35rem .6rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.65rem;min-width:0;flex:1 1 260px}.brand>div{min-width:0}.subtitle{overflow-wrap:break-word}
+.brand .flake{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;color:#fff;background:linear-gradient(135deg,#be185d,#9d174d);box-shadow:var(--shadow)}
+h1{font-size:1.08rem;margin:0;font-weight:900}
+.subtitle{font-size:.78rem;color:var(--muted);margin-top:.1rem}
+.tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-inline-start:auto}
+button,.btn,input{font:inherit}
+button,.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:.28rem .6rem;min-height:36px;cursor:pointer;text-decoration:none;font-size:.85rem;font-weight:700;transition:.18s}
+button:hover,.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+button.primary{background:linear-gradient(135deg,#be185d,#9d174d);color:#fff;border-color:transparent}
+.search{display:flex;gap:.35rem}
+.search input{width:150px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:.42rem .85rem;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(157,23,77,.16)}
+#viewport{position:relative;z-index:2;flex:1;overflow:hidden;cursor:grab;touch-action:none}
+#viewport.dragging{cursor:grabbing}
+#world{position:absolute;top:0;left:0;padding:56px 64px;transform-origin:0 0;will-change:transform}
+.hint{position:absolute;z-index:4;bottom:14px;inset-inline-start:14px;background:var(--toolbar);border:1px solid var(--border);border-radius:14px;padding:.5rem .75rem;color:var(--muted);font-size:.78rem;box-shadow:var(--shadow);pointer-events:none}
+#status{position:absolute;z-index:4;bottom:14px;inset-inline-end:14px;background:var(--toolbar);border:1px solid var(--border);border-radius:999px;padding:.42rem .75rem;color:var(--muted);font-size:.78rem;box-shadow:var(--shadow)}
+.branch{display:flex;align-items:center;gap:56px;position:relative}
+.children{display:none;flex-direction:column;gap:14px;position:relative}
+.branch.open>.children{display:flex}
+.children::before{content:"";position:absolute;right:-28px;top:26px;bottom:26px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--c,#9d174d) 55%,transparent)}
+.children>.branch::before{content:"";position:absolute;right:-28px;top:50%;width:28px;height:2px;background:color-mix(in srgb,var(--c,#9d174d) 55%,transparent)}
+.node{position:relative;flex:0 0 auto;background:var(--card);border:1.5px solid color-mix(in srgb,var(--c,#9d174d) 55%,var(--border));border-radius:16px;box-shadow:0 5px 16px rgba(157,23,77,.10);padding:.65rem .8rem;line-height:1.75}
+.branch.open>.node::after{content:"";position:absolute;left:-56px;top:50%;width:56px;height:2px;background:color-mix(in srgb,var(--c,#9d174d) 55%,transparent)}
+.node a{color:inherit;text-decoration:none}
+.node a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.node .row{display:flex;align-items:flex-start;gap:.5rem}
+.node .label{flex:1}
+.toggle{flex:0 0 auto;width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c,#9d174d) 14%,var(--card));color:var(--c,#9d174d);font-size:1rem;line-height:1}
+.meta{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.kind-root{width:250px;text-align:center;color:#fff;background:linear-gradient(145deg,#be185d,#9d174d);border-color:transparent;border-radius:24px;padding:1.1rem 1rem;box-shadow:var(--shadow)}
+.kind-root .label{font-size:1.35rem;font-weight:900;line-height:1.6}
+.kind-root .meta{color:#f3e8d8}
+.kind-root .toggle{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
+.kind-module{width:300px;border-top:6px solid var(--c);font-weight:900}
+.kind-section{width:310px;font-weight:700;background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.kind-point{width:350px;font-size:.86rem;font-weight:400;border-radius:13px;padding:.5rem .7rem}
+.node.hit{outline:3px solid #f5c542;outline-offset:2px}
+@media(max-width:760px){
+  header{align-items:flex-start;padding:.5rem .6rem;gap:.45rem}.tools{margin-inline-start:0;gap:.35rem}.search input{width:130px}
+  .brand .flake{width:34px;height:34px;font-size:1.1rem}h1{font-size:.98rem}.subtitle{font-size:.68rem;line-height:1.7}
+  button,.btn{padding:.32rem .6rem;font-size:.78rem}
+  .kind-module{width:250px}.kind-section{width:260px}.kind-point{width:290px}.hint{display:none}
+}
+@media print{
+  header,.hint,#status{display:none!important}
+  body{overflow:visible;background:#fff}#viewport{overflow:visible}
+  #world{position:static;transform:none!important;padding:10px}
+  .children{display:flex!important}
+}
+@media(max-width:768px){.tools{flex-wrap:nowrap;overflow-x:auto;max-width:100vw;padding-bottom:2px}.tools>*{flex:0 0 auto}}
+</style>
+<link rel="stylesheet" href="css/font-scale.css">
+<script src="js/font-scale.js"></script>
+</head>
+<body>
+<header>
+  <div class="tools">
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="جست‌وجو در نقشه…" aria-label="جست‌وجو در مایندمپ">
+      <button type="submit">جست‌وجو</button>
+    </form>
+    <button id="expandAll" type="button">باز کردن همه</button>
+    <button id="collapseAll" type="button">بستن شاخه‌ها</button>
+    <button id="zoomIn" type="button" aria-label="بزرگ‌نمایی">＋</button>
+    <button id="zoomOut" type="button" aria-label="کوچک‌نمایی">−</button>
+    <button id="fit" type="button">نمای کلی</button>
+    <button id="printBtn" type="button">چاپ</button>
+    <button id="wordBtn" type="button">خروجی Word</button>
+    <button type="button" data-font-scale="down" title="کوچک‌تر کردن قلم">A−</button><button type="button" data-font-scale="reset" title="اندازهٔ پیش‌فرض قلم"><span data-font-scale-label>۱۰۰٪</span></button><button type="button" data-font-scale="up" title="بزرگ‌تر کردن قلم">A+</button>
+    <button id="themeBtn" type="button" aria-label="تغییر پوسته">🌙</button>
+    <a class="btn primary" href="index.html">بازگشت به پورتال</a>
+  </div>
+</header>
+<main id="viewport" aria-label="نقشه ذهنی تعاملی">
+  <div id="world"></div>
+  <div class="hint">با کشیدن جابه‌جا شوید • با چرخ موس بزرگ و کوچک کنید • روی ＋ هر شاخه کلیک کنید • عنوان مبحث و بخش به جزوه لینک است</div>
+  <div id="status" role="status"></div>
+</main><footer class="mindmap-footer" style="position:absolute;bottom:2px;inset-inline:0;text-align:center;font-size:.68rem;color:var(--muted);z-index:3;pointer-events:none">نویسندگان: ابوالفضل جعفری، شایان زحمت‌کش، امیررضا عبدالمحمدی، زهرا حسنی، هنگامه خادمی، ستایش غازی، زهرا کمیزی • <a href="https://t.me/semums_med59jozve" style="pointer-events:auto;color:inherit">@semums_med59jozve</a> • SEMUMS</footer>
+<script>
+/* Mindmap data: 4 sessions, their sections and high-yield summary points. */
+const DATA = {"id": "root", "label": "بافت‌شناسی گوارش", "sub": "۴ جلسه • 34 بخش • 52 نکتهٔ کلیدی", "kind": "root", "children": [{"id": "mod1", "label": "جلسهٔ اول: حفرهٔ دهان، زبان و دندان", "icon": "👄", "kind": "module", "color": "#9d174d", "href": "index.html#mod1", "children": [{"id": "mod1-m1-s1", "label": "کلیات دستگاه گوارش و عملکردهای آن", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": [{"id": "mod1-g0-p0", "label": "مخاط پوشاننده در بیشتر دهان غیرشاخی، مخاط جونده در کام سخت و لثه شاخی یا پاراشاخی و مخاط اختصاصی در پشت زبان دارای جوانهٔ چشایی است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g0-p1", "label": "ناحیهٔ ورمیلیون لب بدون فولیکول و غده، با پاپیلای بلند و مویرگ نزدیک سطح، قرمز و مستعد خشکی و ترک است؛ هستهٔ لب عضلهٔ اسکلتی است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g0-p2", "label": "سطح دهانی کام سخت مخاط جونده و سطح بینی آن اپیتلیوم تنفسی دارد؛ کام نرم اپیتلیوم غیرشاخی و جوانهٔ چشایی پراکنده دارد؛ زبان کوچک اپیتلیوم غیرشاخی دارد.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}]}, {"id": "mod1-m1-s2", "label": "ساختارهای حفرهٔ دهان و مخاط دهان", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-m1-s3", "label": "لب‌ها، کام سخت و کام نرم", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": [{"id": "mod1-g1-p0", "label": "شیار انتهایی Vشکل دوسوم قدامی دهانی را از یک‌سوم خلفی حلقی جدا می‌کند؛ خلف زبان لوزهٔ زبانی دارد.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g1-p1", "label": "پاپیلای نخی جوانهٔ چشایی ندارد؛ قارچی جوانهٔ پراکنده، برگی جوانهٔ فراوان در دیوارهٔ طرفی و جامی ۸ تا ۱۲ عدد با شیار عمیق و غدد فون ابنر دارد.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g1-p2", "label": "غدد زبان: نون مختلط در نوک، فون ابنر سروزی زیر پاپیلای جامی و وبر موکوسی زیر لوزهٔ زبانی.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g1-p3", "label": "هر جوانهٔ چشایی ۶۰ تا ۸۰ سلول در چهار نوع دارد؛ میکروویلی از منفذ چشایی بیرون می‌زند و عصب با نوع یک و دو سیناپس دارد.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}]}, {"id": "mod1-m1-s4", "label": "زبان و پاپیلاهای زبانی", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-m1-s5", "label": "جوانهٔ چشایی و فیزیولوژی چشایی", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": [{"id": "mod1-g2-p0", "label": "مینا ۹۸ تا ۹۹ درصد هیدروکسی‌آپاتیت، بدون کلاژن و سلول، ساختهٔ آملوبلاست با خطوط رتزیوس است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g2-p1", "label": "عاج ۷۰ تا ۸۰ درصد معدنی با کلاژن نوع یک، ساختهٔ ادونتوبلاست و دارای توبول و خطوط اوون و فون ابنر است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g2-p2", "label": "سیمان ۵۰ درصد معدنی، در رأس ریشه سلولی و در سمت تاج بدون سلول، بدون رگ و دستگاه هاورسی است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g2-p3", "label": "پالپ بافت همبند سست بدون آدیپوسیت با چهار ناحیهٔ ادونتوبلاستی، بدون سلول، پرسلول و هسته است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}]}, {"id": "mod1-m1-s6", "label": "دندان و بافت‌های پشتیبان آن", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-m1-s7", "label": "مینا و عاج", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": [{"id": "mod1-g3-p0", "label": "پریودونشیوم یعنی لیگامان پریودنتال، سیمان، استخوان آلوئولار و لثه؛ رشته‌های شارپی لیگامان را به سیمان و استخوان متصل می‌کنند.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g3-p1", "label": "اپیتلیوم اتصالی گوتلیب در محل چسبندگی لثه به مینا غیرشاخی است؛ شیار لثه‌ای ۱ تا ۲ میلی‌متر و با سن پاکت می‌شود.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}, {"id": "mod1-g3-p2", "label": "جرم دندان پلاک کلسیفیه با ۲۰ تا ۴۰ درصد میکروب است؛ ژنژیویت محدود به لثه و پریودنتیت گسترش به لیگامان و استخوان و سیمان است.", "kind": "point", "color": "#9d174d", "href": "index.html#mod1", "children": []}]}, {"id": "mod1-m1-s8", "label": "سیمان، پریودونشیوم، لثه و پالپ دندان", "kind": "section", "color": "#9d174d", "href": "index.html#mod1", "children": []}]}, {"id": "mod2", "label": "جلسهٔ دوم: تکامل دندان، حلق، مری و معده", "icon": "🦷", "kind": "module", "color": "#be185d", "href": "index.html#mod2", "children": [{"id": "mod2-m2-s1", "label": "تکامل دندان: تیغهٔ دندانی و مراحل جوانه، کلاهک و زنگوله", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": [{"id": "mod2-g0-p0", "label": "تیغهٔ دندانی هفتهٔ ششم از اپیتلیوم دهانی اکتودرمی پدید می‌آید و مراحل جوانه، کلاهک و زنگوله را می‌گذراند.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g0-p1", "label": "کلاهک سه لایه و زنگوله چهار لایه با طبقهٔ حدواسط دارد؛ اپیتلیوم داخلی مینا منشأ آملوبلاست است.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g0-p2", "label": "اندام مینایی مینا، پاپیلای دندانی پالپ و عاج و کیسهٔ دندانی لیگامان و سیمان و استخوان آلوئولار می‌سازد.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g0-p3", "label": "غلاف هرتویگ شکل ریشه را سازمان می‌دهد و بقایای آن در لیگامان پریودنتال می‌ماند.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}]}, {"id": "mod2-m2-s2", "label": "تشکیل ریشه و سرنوشت سه جزء جرم دندان", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-m2-s3", "label": "حلق", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": [{"id": "mod2-g1-p0", "label": "نازوفارنکس اپیتلیوم تنفسی و اوروفارنکس و لارنگوفارنکس مطبق سنگفرشی غیرشاخی دارند.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g1-p1", "label": "چهار لایهٔ دیواره: مخاط، زیرمخاط با شبکهٔ مایسنر، طبقهٔ عضلانی با شبکهٔ آوئرباخ و ادوانتیس یا سروز.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g1-p2", "label": "اپیتلیوم از معده تا کولون استوانه‌ای ساده و در سایر نواحی بیشتر مطبق سنگفرشی است.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}]}, {"id": "mod2-m2-s4", "label": "ساختار کلی لولهٔ گوارش", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-m2-s5", "label": "مری", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": [{"id": "mod2-g2-p0", "label": "مخاط مری مطبق سنگفرشی غیرشاخی ضخیم، عضلهٔ مخاطی یک لایهٔ طولی و غدد اصلی زیرمخاطی با لیزوزیم و پپسینوژن دارد.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g2-p1", "label": "عضلهٔ مری بالا اسکلتی، میانه مختلط و پایین صاف است و در اتصال به معده اپیتلیوم ناگهان استوانه‌ای ساده می‌شود.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g2-p2", "label": "ریفلاکس از ضعف اسفنکتر تحتانی و فتق هیاتال با سوزش سردل است و متاپلازی و سرطان مری از عوارض آن است.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}]}, {"id": "mod2-m2-s6", "label": "بیماری ریفلاکس معدی‌مروی", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-m2-s7", "label": "معده و مخاط آن", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": [{"id": "mod2-g3-p0", "label": "سلول پریتال نیمهٔ فوقانی غده اسید و فاکتور داخلی و سلول اصلی عمق غده پپسینوژن و لیپاز ترشح می‌کند.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g3-p1", "label": "کاردیا غدد موکوسی کم‌عمق، فوندوس و تنه غدد بلند پر از پریتال و اصلی و پیلور حفرهٔ عمیق و غدد کوتاه موکوسی با سلول G و D دارد.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g3-p2", "label": "عضلهٔ معده سه لایهٔ مایل، حلقوی و طولی دارد؛ گاستریت آتروفیک با کاهش پریتال و اصلی به کم‌خونی پرنیشیوز می‌انجامد.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-g3-p3", "label": "مهم‌ترین علت زخم پپتیک هلیکوباکتر پیلوری و مهم‌ترین علامت آن درد سوزشی دوره‌ای شکم است.", "kind": "point", "color": "#be185d", "href": "index.html#mod2", "children": []}]}, {"id": "mod2-m2-s8", "label": "سلول‌های غدد معده و ترشح اسید کلریدریک", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": []}, {"id": "mod2-m2-s9", "label": "نواحی سه‌گانهٔ معده، طبقات دیواره و نکات بالینی", "kind": "section", "color": "#be185d", "href": "index.html#mod2", "children": []}]}, {"id": "mod3", "label": "جلسهٔ سوم: رودهٔ باریک و بزرگ و غدد بزاقی", "icon": "🌀", "kind": "module", "color": "#7e22ce", "href": "index.html#mod3", "children": [{"id": "mod3-m3-s1", "label": "رودهٔ باریک و ساختارهای افزایش‌دهندهٔ سطح جذب", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": [{"id": "mod3-g0-p0", "label": "چین حلقوی سه برابر، پرز ده برابر و میکروویلی بیست برابر سطح را افزایش می‌دهند و مجموع آن حدود ۶۰۰ برابر است.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g0-p1", "label": "انتروسیت فراوان‌ترین سلول با ۳۰۰۰ میکروویلی و حاشیهٔ مخطط، مسئول هضم نهایی و جذب و تشکیل شیلومیکرون است.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g0-p2", "label": "پانت در قاعدهٔ کریپت لیزوزیم و دفنسین، M روی پلاک پیر انتقال آنتی‌ژن و تافت اینترلوکین ۲۵ ترشح می‌کند.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g0-p3", "label": "نوسازی اپیتلیوم روده حدود شش روز و سلول پانت سی روز است.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}]}, {"id": "mod3-m3-s2", "label": "سلول‌های اپیتلیوم رودهٔ باریک", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-m3-s3", "label": "سلول‌های انترواندوکرین، هورمون‌های گوارشی و نوسازی اپیتلیوم", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": [{"id": "mod3-g1-p0", "label": "دوازدهه غدد برونر زیرمخاطی، ژژنوم چین حلقوی فراوان بدون برونر و پیر و ایلئوم پلاک پیر دارد.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g1-p1", "label": "رودهٔ بزرگ بدون پرز با تنیا کولی و گابلت فراوان، جذب آب و لغزنده‌سازی مدفوع را بر عهده دارد.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g1-p2", "label": "آپاندیس مجرای کوچک و فولیکول لنفاوی مجتمع بدون پرز و تنیا دارد؛ رکتوم کریپت عمیق و عضلهٔ کامل بدون تنیا دارد.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g1-p3", "label": "اسفنکتر داخلی کانال مقعدی صاف و خارجی اسکلتی است و هموروئید اتساع شبکهٔ وریدی آن است.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}]}, {"id": "mod3-m3-s4", "label": "طبقات دیوارهٔ رودهٔ باریک و مقایسهٔ سه بخش آن", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-m3-s5", "label": "سیستم عصبی روده‌ای، عروق و جذب چربی‌ها", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": [{"id": "mod3-g2-p0", "label": "سلول سروزی بازوفیل با گرانول پتیالین و سلول موکوسی روشن با هستهٔ تخت قاعده‌ای است؛ میواپیتلیال سبدی با اکتین و میوزین منقبض می‌شود.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g2-p1", "label": "مجرای مخطط با چین‌های قاعده‌ای و پمپ سدیم‌ـ‌پتاسیم بزاق اولیهٔ ایزوتونیک را به بزاق ثانویه تبدیل می‌کند.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-g2-p2", "label": "پاروتید کاملاً سروزی با مجرای استنون ۲۵ تا ۳۰ درصد، ساب‌مندیبولار عمدتاً سروزی با وارتون ۶۵ تا ۷۰ درصد و ساب‌لینگوال عمدتاً موکوسی با بارتولین ۵ درصد بزاق می‌سازند.", "kind": "point", "color": "#7e22ce", "href": "index.html#mod3", "children": []}]}, {"id": "mod3-m3-s6", "label": "رودهٔ بزرگ، آپاندیس، رکتوم و کانال مقعدی", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-m3-s7", "label": "غدد بزاقی: ساختار، سلول‌ها و مجاری", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": []}, {"id": "mod3-m3-s8", "label": "مقایسهٔ سه غدهٔ بزاقی بزرگ و بزاق", "kind": "section", "color": "#7e22ce", "href": "index.html#mod3", "children": []}]}, {"id": "mod4", "label": "جلسهٔ چهارم: پانکراس، کبد و کیسهٔ صفرا", "icon": "🔬", "kind": "module", "color": "#0f766e", "href": "index.html#mod4", "children": [{"id": "mod4-m4-s1", "label": "پانکراس اگزوکرین", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": [{"id": "mod4-g0-p0", "label": "پانکراس مجرای مخطط و میواپیتلیال ندارد؛ سلول سنتروآسینار آغاز مجرا و ترشح‌کنندهٔ بی‌کربنات تحت سکرتین است.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g0-p1", "label": "گرانول زیموژن تریپسینوژن، کیموتریپسینوژن، لیپاز، آمیلاز و نوکلئاز دارد و سکرتین و کوله‌سیستوکینین و واگ ترشح را کنترل می‌کنند.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g0-p2", "label": "جزیرهٔ لانگرهانس ۱۰۰ تا ۲۰۰ میکرومتر و بیش از یک میلیون عدد است؛ A بیست درصد گلوکاگون، B هفتاد درصد انسولین و D پنج تا ده درصد سوماتواستاتین می‌سازند.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}]}, {"id": "mod4-m4-s2", "label": "پانکراس اندوکرین و جزایر لانگرهانس", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-m4-s3", "label": "نکات بالینی پانکراس", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": [{"id": "mod4-g1-p0", "label": "تریاد پورتال شاخهٔ شریان کبدی، شاخهٔ ورید باب و مجرای صفراوی است؛ فضای مول میان صفحهٔ محدودکننده و فضای پورت است.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g1-p1", "label": "خون ورید باب ۷۵ تا ۸۰ درصد و شریان کبدی ۲۰ تا ۲۵ درصد است و در سینوزوئید مخلوط و به ورید مرکزی بدون عضله می‌ریزد.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g1-p2", "label": "لوبول کلاسیک بر پایهٔ جریان خون، لوبول پورتال بر پایهٔ جریان صفرا و آسینوس راپاپورت بر پایهٔ اکسیژن و تغذیه با زون‌های یک تا سه است.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}]}, {"id": "mod4-m4-s4", "label": "کبد و عملکردهای آن", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-m4-s5", "label": "ساختار لوبولی کبد و جریان خون آن", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": [{"id": "mod4-g2-p0", "label": "سلول کوپفر ماکروفاژ مقیم و عرضه‌کنندهٔ آنتی‌ژن در دیوارهٔ سینوزوئید منفذدار است.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g2-p1", "label": "فضای دیسه میکروویلی هپاتوسیت، رشتهٔ رتیکولار، سلول ایتو ذخیره‌کنندهٔ ویتامین A و سلول پیت کشندهٔ طبیعی دارد.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g2-p2", "label": "کانالیکول صفراوی اپیتلیوم ندارد و غشای هپاتوسیت است؛ داکتول مکعبی ساده و مجرای صفراوی منشوری ساده دارد.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g2-p3", "label": "بیلی‌روبین نامحلول با گلوکورونیل ترانسفراز شبکهٔ آندوپلاسمی صاف به گلوکورونید محلول تبدیل می‌شود.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}]}, {"id": "mod4-m4-s6", "label": "واحدهای عملکردی کبد و زون‌های آسینوس راپاپورت", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-m4-s7", "label": "سینوزوئید، فضای دیسه، هپاتوسیت و سیستم صفراوی", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": [{"id": "mod4-g3-p0", "label": "یرقان پیش‌کبدی همولیتیک، کبدی از هپاتیت و سیروز و پس‌کبدی انسدادی از سنگ یا سرطان پانکراس است.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g3-p1", "label": "سیروز فیبروز برگشت‌ناپذیر با تبدیل ایتو به میوفیبروبلاست، ندول بازسازی، آسیت، قرمزی کف دست و آنژیومای عنکبوتی است.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-g3-p2", "label": "کیسهٔ صفرا اپیتلیوم منشوری سادهٔ چین‌خورده و لایهٔ فیبروماسکولار دارد و کوله‌سیستوکینین آن را منقبض می‌کند؛ ۸۰ درصد سنگ‌ها کلسترولی یا مختلط‌اند.", "kind": "point", "color": "#0f766e", "href": "index.html#mod4", "children": []}]}, {"id": "mod4-m4-s8", "label": "یرقان، سیروز و هپاتیت", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": []}, {"id": "mod4-m4-s9", "label": "کیسهٔ صفرا، مجاری صفراوی و سنگ‌های صفراوی", "kind": "section", "color": "#0f766e", "href": "index.html#mod4", "children": []}]}]};
+const viewport=document.getElementById('viewport'), world=document.getElementById('world'), statusEl=document.getElementById('status');
+const byId=new Map(), parentOf=new Map(), elOf=new Map();
+(function index(node,parent){byId.set(node.id,node); if(parent)parentOf.set(node.id,parent.id); (node.children||[]).forEach(c=>index(c,node));})(DATA,null);
+const params=new URLSearchParams(location.search);
+const focusMod=params.get('mod');
+const expanded=new Set(['root']);
+if(focusMod&&byId.has(focusMod)) expanded.add(focusMod);
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function countLeaves(n){return n.kind==='point'?1:(n.children||[]).reduce((a,c)=>a+countLeaves(c),0);}
+function render(node){
+  const branch=document.createElement('div');
+  branch.className='branch'+(expanded.has(node.id)?' open':'');
+  branch.dataset.id=node.id;
+  branch.style.setProperty('--c',node.color||'#9d174d');
+  const card=document.createElement('div');
+  card.className='node kind-'+node.kind;
+  card.dataset.id=node.id;
+  const hasKids=node.children&&node.children.length;
+  const label=node.href?`<a href="${esc(node.href)}" title="باز کردن در جزوه">${esc((node.icon?node.icon+' ':'')+node.label)}</a>`:esc(node.label);
+  let meta='';
+  if(node.kind==='root')meta=`<div class="meta">${esc(node.sub)}</div>`;
+  else if(node.kind==='module')meta=`<div class="meta">${node.children.length} بخش • ${countLeaves(node)} نکتهٔ کلیدی</div>`;
+  else if(node.kind==='section')meta=`<div class="meta">${node.children.length?node.children.length+' نکتهٔ کلیدی':'بخش جمع‌بندی مبحث'}</div>`;
+  card.innerHTML=`<div class="row"><div class="label">${label}${meta}</div>${hasKids?`<button class="toggle" type="button" aria-expanded="${expanded.has(node.id)}" aria-label="باز و بسته کردن شاخه">${expanded.has(node.id)?'−':'＋'}</button>`:''}</div>`;
+  branch.appendChild(card); elOf.set(node.id,branch);
+  if(hasKids){
+    const kids=document.createElement('div'); kids.className='children';
+    node.children.forEach(c=>kids.appendChild(render(c)));
+    branch.appendChild(kids);
+    card.querySelector('.toggle').addEventListener('click',e=>{
+      e.stopPropagation();
+      expanded.has(node.id)?expanded.delete(node.id):expanded.add(node.id);
+      refresh();
+    });
+  }
+  return branch;
+}
+function refresh(){world.innerHTML='';world.appendChild(render(DATA));apply();}
+world.appendChild(render(DATA));
+
+let scale=1,tx=0,ty=0;
+function apply(){world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;statusEl.textContent=`بزرگ‌نمایی ${Math.round(scale*100)}٪`;}
+function fit(){
+  const w=world.offsetWidth,h=world.offsetHeight;
+  scale=Math.min(viewport.clientWidth/w,viewport.clientHeight/h,1);
+  tx=(viewport.clientWidth-w*scale)/2;
+  if(w*scale>viewport.clientWidth)tx=viewport.clientWidth-w*scale+24; // keep root (right side) in view
+  ty=Math.max(0,(viewport.clientHeight-h*scale)/2);
+  apply();
+}
+function centerOn(id){
+  const el=elOf.get(id); if(!el)return;
+  const node=el.querySelector('.node');
+  const vr=viewport.getBoundingClientRect(), nr=node.getBoundingClientRect();
+  tx+=vr.left+vr.width/2-(nr.left+nr.width/2);
+  ty+=vr.top+vr.height/2-(nr.top+nr.height/2);
+  apply();
+}
+function zoomAt(factor,cx,cy){
+  const old=scale; scale=Math.min(2.2,Math.max(.08,scale*factor));
+  const r=viewport.getBoundingClientRect();
+  const x=(cx??r.left+r.width/2)-r.left, y=(cy??r.top+r.height/2)-r.top;
+  // zoom toward cursor
+  tx=x-(x-tx)*(scale/old); ty=y-(y-ty)*(scale/old); apply();
+}
+document.getElementById('zoomIn').onclick=()=>zoomAt(1.25);
+document.getElementById('zoomOut').onclick=()=>zoomAt(.8);
+document.getElementById('fit').onclick=fit;
+document.getElementById('expandAll').onclick=()=>{byId.forEach((n,id)=>{if(n.children&&n.children.length)expanded.add(id);});refresh();fit();};
+document.getElementById('collapseAll').onclick=()=>{expanded.clear();expanded.add('root');refresh();fit();};
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('wordBtn').onclick=()=>{
+  let html='<html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>مایندمپ بافت‌شناسی گوارش</title><style>body{font-family:Vazirmatn,Tahoma}li{margin:.25rem 0}</style></head><body><h1>بافت‌شناسی گوارش</h1>';
+  const walk=n=>{html+='<ul>';(n.children||[]).forEach(c=>{html+=`<li>${esc((c.icon?c.icon+' ':'')+c.label)}`;if(c.children&&c.children.length)walk(c);html+='</li>';});html+='</ul>';};
+  walk(DATA);html+='</body></html>';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));
+  a.download='mindmap-gastrointestinal anatomy.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+let drag=null;
+viewport.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a,input'))return;
+  drag={x:e.clientX,y:e.clientY,tx,ty};viewport.classList.add('dragging');viewport.setPointerCapture(e.pointerId);
+});
+viewport.addEventListener('pointermove',e=>{if(!drag)return;tx=drag.tx+(e.clientX-drag.x);ty=drag.ty+(e.clientY-drag.y);apply();});
+['pointerup','pointercancel'].forEach(ev=>viewport.addEventListener(ev,()=>{drag=null;viewport.classList.remove('dragging');}));
+viewport.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.12:.89,e.clientX,e.clientY);},{passive:false});
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=document.getElementById('searchInput').value.trim();
+  document.querySelectorAll('.node.hit').forEach(n=>n.classList.remove('hit'));
+  if(!q)return;
+  const hits=[...byId.values()].filter(n=>n.label.includes(q));
+  if(!hits.length){statusEl.textContent='نتیجه‌ای پیدا نشد';return;}
+  hits.forEach(n=>{let p=parentOf.get(n.id);while(p){expanded.add(p);p=parentOf.get(p);} if(n.children&&n.children.length)expanded.add(n.id);});
+  refresh();
+  hits.forEach(n=>{const b=elOf.get(n.id);if(b)b.querySelector('.node').classList.add('hit');});
+  scale=Math.max(scale,.75);centerOn(hits[0].id);
+  statusEl.textContent=`${hits.length} نتیجه پیدا شد`;
+});
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('gi_histology_mindmap_theme',t);}catch(e){}}
+setTheme((()=>{try{return (localStorage.getItem('gi_histology_mindmap_theme')||localStorage.getItem('gastrointestinal anatomy_mindmap_theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){return 'light';}})());
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+requestAnimationFrame(()=>{fit();if(innerWidth<768){scale=Math.max(scale,.55);centerOn('root');}if(focusMod&&byId.has(focusMod)){scale=Math.max(scale,.8);centerOn(focusMod);}});
+addEventListener('resize',fit);
+</script>
+</body>
+</html>

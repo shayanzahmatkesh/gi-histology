@@ -1,0 +1,43 @@
+{
+  "name": "پورتال جامع بافت‌شناسی گوارش",
+  "short_name": "بافت‌شناسی گوارش",
+  "description": "چهار جلسهٔ آموزشی دوزبانهٔ بافت‌شناسی گوارش با خلاصهٔ شب‌امتحانی، مایندمپ و بانک ۲۳۳ سؤال علوم پایه",
+  "lang": "fa",
+  "dir": "rtl",
+  "theme_color": "#9D174D",
+  "background_color": "#FFF5F9",
+  "department": "گروه بافت‌شناسی",
+  "university": "دانشگاه علوم پزشکی سمنان",
+  "instructor_fa": "دکتر ثامنی",
+  "instructor_en": "Dr. Sameni",
+  "modules": 4,
+  "mindmap": true,
+  "authors_fa": [
+    "ابوالفضل جعفری",
+    "شایان زحمت‌کش",
+    "امیررضا عبدالمحمدی",
+    "زهرا حسنی",
+    "هنگامه خادمی",
+    "ستایش غازی",
+    "زهرا کمیزی"
+  ],
+  "authors_en": [
+    "Abolfazl Jafari",
+    "Shayan Zahmatkesh",
+    "Amirreza Abdolmohammadi",
+    "Zahra Hasani",
+    "Hengameh Khademi",
+    "Setayesh Ghazi",
+    "Zahra Kamizi"
+  ],
+  "icons": [
+    {
+      "src": "assets/gi-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "index.html",
+  "display": "standalone"
+}
