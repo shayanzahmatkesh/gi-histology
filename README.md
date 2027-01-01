@@ -1,41 +1,58 @@
-# Gastrointestinal Histology | بافت‌شناسی گوارش
+<div align="center">
 
-**Live site:** https://shayanzahmatkesh.github.io/gi-histology
+# Gastrointestinal Histology
 
-A bilingual (Persian / English) interactive study portal for gastrointestinal histology, Department of Histology, Semnan University of Medical Sciences. The content follows the class slides and lecture transcript only, with no reference-book material added.
+Interactive bilingual (English / Persian) study portal following the lectures of **Dr. Sameni** at Semnan University of Medical Sciences (SEMUMS).
 
-**Instructor:** Dr. Sameni (دکتر ثامنی)
+[![Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-2563eb?style=for-the-badge)](https://shayanzahmatkesh.github.io/gi-histology/)
+[![Releases](https://img.shields.io/badge/Offline-Releases-0f766e?style=for-the-badge)](https://github.com/shayanzahmatkesh/gi-histology/releases/latest)
+[![Sessions](https://img.shields.io/badge/Sessions-4-475569?style=for-the-badge)](#-sessions)
+[![Questions](https://img.shields.io/badge/MCQs-233-7c3aed?style=for-the-badge)](#-overview)
 
-**Authors:** Abolfazl Jafari, Shayan Zahmatkesh, Amirreza Abdolmohammadi, Zahra Hasani, Hengameh Khademi, Setayesh Ghazi, Zahra Kamizi
-(ابوالفضل جعفری، شایان زحمت‌کش، امیررضا عبدالمحمدی، زهرا حسنی، هنگامه خادمی، ستایش غازی، زهرا کمیزی)
+</div>
 
-## Contents
+---
 
-Four class sessions, 34 sections, 111 figures taken from the class slides, and 233 basic-sciences multiple-choice questions (سؤالات علوم پایه; 79/45/53/56 per session) with descriptive answer keys for all 233 questions (correct option justified and every wrong option individually rejected). The basic-sciences questions are in their original Persian; in English mode they are shown in Persian rather than machine-translated:
+## Overview
 
-1. **Session 1 — Oral Cavity, Tongue and Teeth:** oral mucosa, lips, palate, tongue papillae, taste buds, enamel, dentin, cementum, periodontium, gingiva and dental pulp.
-2. **Session 2 — Tooth Development, Pharynx, Esophagus and Stomach:** bud, cap and bell stages, root formation, general tract structure, reflux, gastric glands and acid secretion.
-3. **Session 3 — Small and Large Intestine and Salivary Glands:** villi and crypts, epithelial and enteroendocrine cells, segment comparison, colon, appendix, rectum, anal canal, salivary glands and saliva.
-4. **Session 4 — Pancreas, Liver and Gallbladder:** exocrine and endocrine pancreas, islets of Langerhans, liver lobules and blood flow, functional units and zones, space of Disse, biliary system, jaundice, cirrhosis, hepatitis and gallstones.
+| Metric | Count |
+| --- | --- |
+| Sessions | **4** |
+| Sections | **34** |
+| Figures | **111** (from class slides) |
+| Questions | **233** basic-sciences MCQs (79 / 45 / 53 / 56) with worked answer keys |
+| Flashcards | **285** SM-2 cards (233 questions + 52 summary cards) |
+| Extras | Interactive mindmap, annotation tools, font scaling, light/dark themes, offline games room |
 
-## Features
+## Sessions
 
-- Persian, English and side-by-side bilingual reading modes; light and dark themes; full-text search.
-- Exam-eve summaries, an interactive mindmap, SM-2 flashcards (233 basic-sciences questions + 52 one-point summary/cloze cards = 285), and a games room (chess, backgammon, ludo, snakes and ladders) that works offline.
-- Annotation tool, site-wide font scaling (A−/A+) with the choice saved in the browser, and the self-hosted Vazirmatn font in `assets/fonts/`.
-- Print-ready A4 Persian PDFs in `exports/`: the complete handout (`gi-histology-handout-fa.pdf`), the two-column basic-sciences question bank (`gi-histology-question-bank-fa.pdf`, 233 questions with answers; the handout and chapter PDFs contain no questions) and one handout per session (`gi-histology-ch01.pdf` to `gi-histology-ch04.pdf`), each with a designed cover, session covers, clickable contents and bookmarks. Every session card on the home page carries its own print/PDF button.
-- Offline use: unzip the archive and open `index.html` — no server or build step needed.
+1. **Oral Cavity, Tongue & Teeth** — mucosa, lips, palate, papillae, taste buds, enamel, dentin, cementum, periodontium, gingiva & pulp
+2. **Tooth Development, Pharynx, Esophagus & Stomach** — bud/cap/bell stages, root formation, wall layers, reflux, gastric glands & acid secretion
+3. **Small & Large Intestine & Salivary Glands** — villi, crypts, epithelial & enteroendocrine cells, colon, appendix, rectum, anal canal & saliva
+4. **Pancreas, Liver & Gallbladder** — islets, lobules, functional zones, space of Disse, biliary system, jaundice, cirrhosis, hepatitis & gallstones
 
-## Repository layout
+## Print Editions
 
+Typeset A4 PDFs in [`exports/`](exports/) with clickable contents, bookmarks, and live site QR code:
+
+- `gi-histology-handout-fa.pdf` — full handout
+- `gi-histology-question-bank-fa.pdf` — two-column question bank (233 MCQs)
+- `gi-histology-ch01.pdf` … `gi-histology-ch04.pdf` — per-session PDFs
+
+## Quick Start
+
+Static HTML, CSS, and JavaScript — no build step required.
+
+```bash
+git clone https://github.com/shayanzahmatkesh/gi-histology.git
+cd gi-histology
+python -m http.server 8000
 ```
-index.html      Portal home and session reader (hash routing, #mod1 to #mod4)
-flashcards.html Flashcard studio
-mindmap.html    Interactive mindmap
-games.html      Games room (games/ holds the four games)
-css/            Styles, font scaling, snow, annotation
-js/app.js       Reader engine: routing, search, quiz, lightbox
-js/modules/     Session data (mod01.js to mod04.js) and catalog
-figures/        Figures extracted from the class slides
-exports/        Printable PDFs: complete handout, question bank, ch01 to ch04
-```
+
+## Credits
+
+- **Instructor:** Dr. Sameni — Department of Histology, SEMUMS
+- **Authors:** Abolfazl Jafari, Shayan Zahmatkesh, Amirreza Abdolmohammadi, Zahra Hasani, Hengameh Khademi, Setayesh Ghazi, Zahra Kamizi
+- **Channel:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+
+*For educational use. Please credit the authors and instructor when reusing material.*
